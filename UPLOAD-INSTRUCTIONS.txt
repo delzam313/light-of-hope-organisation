@@ -1,0 +1,31 @@
+LIGHT OF HOPE ORGANISATION — REPOSITORY REPAIR PATCH
+
+WHY THIS PATCH IS NEEDED
+The current repository has its original stylesheet at ccs/style.css and its
+JavaScript at the repository root as main.js. Some existing HTML pages refer
+instead to css/style.css and js/main.js. This patch adds compatibility files
+so both sets of paths work, without replacing your existing pages, logo,
+photos, CSS or original JavaScript.
+
+UPLOAD THESE FOUR ITEMS
+1. css/style.css
+2. js/main.js
+3. robots.txt
+4. sitemap.xml
+
+HOW TO UPLOAD ON A PHONE
+1. Extract this ZIP.
+2. Open https://github.com/delzam313/light-of-hope-organisation
+3. Choose Add file > Upload files.
+4. Upload the css and js folders (keep their folder structure), plus robots.txt
+   and sitemap.xml, into the repository root.
+5. Commit directly to main.
+6. Wait for GitHub Pages deployment to finish, then refresh the live site.
+
+IMPORTANT
+- Do not delete or replace the existing ccs folder or root main.js.
+- This patch fixes the broken asset paths and adds sitemap/robots files.
+- It does not turn demo forms into real submission forms or activate payments.
+- Google Search Console verification is a separate step. Add the site as a URL
+  prefix property, verify ownership using Google's chosen method, then submit
+  sitemap.xml. Do not invent or paste a verification token from elsewhere.
