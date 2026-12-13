@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://delzam313.github.io/light-of-hope-organisation/sitemap.xml
