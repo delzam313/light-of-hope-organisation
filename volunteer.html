@@ -1,122 +1,70 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Light of Hope Organisation supports communities in Uganda.">
-<title>Volunteer registration | Light of Hope Organisation</title><link rel="stylesheet" href="ccs/style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer | Light of Hope Organisation</title>
+  <meta name="description" content="Express interest in volunteering with Light of Hope Organisation in Uganda.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://delzam313.github.io/light-of-hope-organisation/volunteer.html">
+  <meta name="theme-color" content="#18251f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Light of Hope Organisation">
+  <meta property="og:title" content="Volunteer | Light of Hope Organisation">
+  <meta property="og:description" content="Express interest in volunteering with Light of Hope Organisation in Uganda.">
+  <meta property="og:url" content="https://delzam313.github.io/light-of-hope-organisation/volunteer.html">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Light of Hope Organisation", "url": "https://delzam313.github.io/light-of-hope-organisation/", "description": "A community-focused organisation in Uganda."}</script>
+</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.png" alt=""><span>LIGHT OF HOPE<small>ORGANISATION · UGANDA</small></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a>
-      <a href="gallery.html">Gallery</a><a href="news.html">News</a><a href="volunteer.html">Volunteer</a>
-      <a class="nav-donate" href="donate.html">Donate</a><a href="contact.html">Contact</a>
-    </nav>
+    <a class="brand" href="index.html" aria-label="Light of Hope Organisation home"><span class="brand-mark">✦</span><span>LIGHT OF HOPE<small>ORGANISATION · UGANDA</small></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+    <nav class="nav-links" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="programs.html">Programs</a>
+<a href="gallery.html">Gallery</a>
+<a href="news.html">News</a>
+<a href="get-involved.html">Get involved</a>
+<a href="volunteer.html" aria-current="page">Volunteer</a>
+<a href="donate.html">Donate</a>
+<a href="contact.html">Contact</a></nav>
   </div>
 </header>
-
-<main><section class="page-hero"><div class="container"><div class="eyebrow">Volunteer with us</div><h1>Give your time to a meaningful cause.</h1><p>Tell us how you would like to contribute to community initiatives.</p></div></section>
-<section class="section">
-  <div class="container">
-    <div class="form-card">
-
-      <h2>Volunteer registration</h2>
-
-      <p class="help">
-        Complete this form to express your interest in volunteering
-        with Light of Hope Organisation.
-      </p>
-
-      <form data-google-form data-form-type="volunteer">
-
-        <div class="form-grid">
-
-          <!-- Full Name -->
-          <div class="field">
-            <label for="name">Full name</label>
-            <input
-              id="name"
-              name="fullName"
-              type="text"
-              required
-            >
-          </div>
-
-          <!-- Email -->
-          <div class="field">
-            <label for="email">Email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-            >
-          </div>
-
-          <!-- Phone -->
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              placeholder="+256"
-            >
-          </div>
-
-          <!-- Interest -->
-          <div class="field">
-            <label for="interest">Interest</label>
-            <select
-              id="interest"
-              name="interest"
-              required
-            >
-              <option value="">Select</option>
-              <option>Education</option>
-              <option>Community outreach</option>
-              <option>Administration</option>
-              <option>Fundraising</option>
-            </select>
-          </div>
-
-          <!-- Skills and Availability -->
-          <div class="field full">
-            <label for="skills">Skills and availability</label>
-            <textarea
-              id="skills"
-              name="skills"
-              required
-            ></textarea>
-          </div>
-
-        </div>
-
-        <button class="btn" type="submit">
-          Submit interest
-        </button>
-
-        <p
-          class="form-message notice"
-          hidden
-          role="status"
-        ></p>
-
-      </form>
-
-    </div>
+<main id="main">
+<section class="page-hero">
+  <div class="container hero-content">
+    <p class="eyebrow">Volunteer with us</p>
+    <h1>Give your time to a meaningful cause.</h1>
+    <p>Tell us about your interests and skills. This form needs to be connected to an approved form service before it can receive submissions.</p>
+    
   </div>
 </section>
 
+<section class="section"><div class="container narrow"><div class="form-card"><h2>Volunteer interest form</h2>
+<form data-config-form="volunteer">
+<div class="form-grid">
+<div class="field"><label for="v-name">Full name</label><input id="v-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="v-email">Email address</label><input id="v-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="v-phone">Phone number (optional)</label><input id="v-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="v-interest">Area of interest</label><select id="v-interest" name="interest" required><option value="">Choose an area</option><option>Education and mentorship</option><option>Community outreach</option><option>Administration</option><option>Fundraising support</option><option>Other</option></select></div>
+<div class="field full"><label for="v-message">Skills and availability</label><textarea id="v-message" name="message" rows="5" required></textarea></div>
+</div><button class="btn" type="submit">Send volunteer interest</button><p class="form-status" role="status" aria-live="polite"></p>
+</form><p class="help">Privacy: only provide information needed to respond. The form will not send until the organisation adds its approved form endpoint in <code>js/main.js</code>.</p></div></div></section>
+
+</main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><h3>Light of Hope Organisation</h3><p>Working with communities in Uganda to promote dignity, opportunity and hope for people facing hardship.</p></div>
-      <div><h3>Explore</h3><div class="footer-links"><a href="about.html">About us</a><a href="programs.html">Our programs</a><a href="gallery.html">Photo gallery</a><a href="news.html">News & announcements</a></div></div>
-      <div><h3>Take part</h3><div class="footer-links"><a href="volunteer.html">Volunteer</a><a href="donate.html">Donation information</a><a href="contact.html">Contact us</a></div></div>
+      <div><a class="footer-brand" href="index.html">LIGHT OF HOPE ORGANISATION</a><p>Working with communities in Uganda to promote dignity, opportunity and hope.</p></div>
+      <div><h2>Explore</h2><div class="footer-links"><a href="about.html">About us</a><a href="programs.html">Programme areas</a><a href="gallery.html">Gallery</a><a href="news.html">News and updates</a></div></div>
+      <div><h2>Take part</h2><div class="footer-links"><a href="get-involved.html">Get involved</a><a href="volunteer.html">Volunteer</a><a href="donate.html">Support our work</a><a href="contact.html">Contact</a></div></div>
     </div>
-    <div class="footer-bottom">© <span data-year></span> Light of Hope Organisation. Replace this footer text with your verified registration and contact details.</div>
+    <div class="footer-bottom">© <span data-year></span> Light of Hope Organisation. Uganda.</div>
   </div>
 </footer>
-<script src="main.js"></script>
-</body></html>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,134 +1,51 @@
-// Shared navigation, footer year and form handling.
-document.addEventListener("DOMContentLoaded", () => {
-
-  // Mobile navigation
-  const toggle = document.querySelector(".menu-toggle");
+(() => {
+  const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav-links");
-
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      menuButton.textContent = open ? "×" : "☰";
     });
   }
-
-  // Footer year
   document.querySelectorAll("[data-year]").forEach(el => {
     el.textContent = new Date().getFullYear();
   });
 
-  // Google Sheets form submission
-  const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwvtzWUCAWTMhLFp_6rd3LZ80JXjNxGmlW2IwrMJ5WahKJo_L7tMg-UnFsEu8tOsqQp/exec";
-
-  document.querySelectorAll("form[data-google-form]").forEach(form => {
-
+  // Add approved form endpoints here after choosing and configuring a form provider.
+  // Example: window.LOH_FORM_ENDPOINTS = { contact: "https://...", volunteer: "https://...", donation: "https://..." };
+  const endpoints = window.LOH_FORM_ENDPOINTS || {};
+  document.querySelectorAll("form[data-config-form]").forEach(form => {
     form.addEventListener("submit", async event => {
       event.preventDefault();
-
-      const message = form.querySelector(".form-message");
-      const submitButton = form.querySelector('button[type="submit"]');
-
-      const formData = new FormData(form);
-      formData.append("formType", form.dataset.formType);
-
-      if (submitButton) {
-        if (!submitButton.dataset.originalText) {
-          submitButton.dataset.originalText =
-            submitButton.textContent.trim();
-        }
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
+      const type = form.dataset.configForm;
+      const status = form.querySelector(".form-status");
+      const endpoint = endpoints[type];
+      if (!endpoint) {
+        status.textContent = "This form is not connected yet. Your information has NOT been sent. Please contact the organisation through its verified contact channel.";
+        status.classList.add("notice");
+        return;
       }
-
-      if (message) {
-        message.hidden = true;
-      }
-
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = "Sending…";
+      status.textContent = "";
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
+        const response = await fetch(endpoint, {
           method: "POST",
-          body: new URLSearchParams(formData),
-          mode: "no-cors"
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
         });
-
-        if (message) {
-          message.textContent =
-            "Thank you! Your form has been submitted.";
-          message.hidden = false;
-        }
-
+        if (!response.ok) throw new Error("Submission failed");
+        status.textContent = "Thank you. Your message has been submitted.";
         form.reset();
-
       } catch (error) {
-        console.error("Submission error:", error);
-
-        if (message) {
-          message.textContent =
-            "Submission failed. Please try again.";
-          message.hidden = false;
-        }
-
+        status.textContent = "We could not submit your message. Please try again later or use the organisation's verified contact channel.";
       } finally {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent =
-            submitButton.dataset.originalText;
-        }
-      }
-    });
-
-  });
-
-  // Donation amount selector
-  const buttons = document.querySelectorAll("[data-amount]");
-  const input = document.querySelector("#donation-amount");
-
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      buttons.forEach(item => item.classList.remove("selected"));
-      button.classList.add("selected");
-
-      if (input) {
-        input.value = button.dataset.amount;
+        button.disabled = false;
+        button.textContent = type === "volunteer" ? "Send volunteer interest" : type === "donation" ? "Send enquiry" : "Send message";
       }
     });
   });
-
-  // Accessible gallery lightbox
-  const lightbox = document.querySelector(".lightbox");
-  const lightboxImage = lightbox?.querySelector("img");
-
-  if (lightbox && lightboxImage) {
-
-    document.querySelectorAll("[data-lightbox]").forEach(image => {
-      image.addEventListener("click", () => {
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
-        lightbox.classList.add("open");
-      });
-    });
-
-    const closeButton = lightbox.querySelector("button");
-
-    if (closeButton) {
-      closeButton.addEventListener("click", () => {
-        lightbox.classList.remove("open");
-      });
-    }
-
-    lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) {
-        lightbox.classList.remove("open");
-      }
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        lightbox.classList.remove("open");
-      }
-    });
-  }
-
-});
+})();
