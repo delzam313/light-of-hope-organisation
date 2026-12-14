@@ -1,0 +1,31 @@
+LIGHT OF HOPE ORGANISATION — TARGETED REPAIR PATCH
+
+This is a targeted repair patch for the public repository:
+https://github.com/delzam313/light-of-hope-organisation
+
+Included:
+- donate.html: restores the logo image in the header/footer and restores the
+  donation content from the older donate (2).html page.
+- ccs/donation-logo-fix.css: CSS additions for logo sizing and responsive
+  donation layout.
+
+IMPORTANT:
+1. Extract this ZIP.
+2. In your repository, replace the root donate.html with the included donate.html.
+3. Open your existing ccs/style.css and paste the contents of
+   ccs/donation-logo-fix.css at the VERY END. Do not replace the whole stylesheet.
+4. Keep the existing root file named exactly:
+   Light of Hope Foundation Emblem.png
+   The HTML references that existing image directly.
+5. Keep the existing main.js and other website pages/folders.
+
+The public repository currently contains both donate.html and donate (2).html.
+The main donate.html currently has a generic "contact us" notice; the older
+donate (2).html contains the mobile-money and bank-transfer content restored here.
+
+The pledge form is front-end only: it does not send, store, or process payments.
+No real payment integration has been added. Verify donation recipient details
+with the organisation before publishing or using them.
+
+This is NOT a full-site replacement ZIP. It is deliberately a limited patch so
+the other pages, images, and repository content are not overwritten.
